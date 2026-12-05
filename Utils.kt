@@ -6,6 +6,8 @@ operator fun Pair<Int, Int>.minus(o: Pair<Int, Int>) = (this.first + o.first) to
 operator fun Pair<Int, Int>.times(o: Int) = o *first to o * second
 operator fun Int.times(o: Pair<Int, Int>) = this *o.first to this * o.second
 
+data class Distance(val row: Int, val col: Int)
+
 fun distance(i:Int, j: Int) = abs(i - j)
 
 enum class Dir {
@@ -90,3 +92,5 @@ fun Long.lengthInt() = when(this) {
     0L -> 1
     else -> log10(abs(toDouble())).toInt() + 1
 }
+
+fun Boolean.boolToInt() = if (this) 1 else 0
